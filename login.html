@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal de inicio de sesión y gestión estratégica de FLUX (P&G S.A.S.) para la auditoría de geofencing y monitoreo en La Guajira.">
+  <title>FLUX - Acceso al Sistema</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+  <!-- Split Screen Container -->
+  <div class="split-container">
+    
+    <!-- LEFT PANEL: Guajira Desert Background and Identity -->
+    <aside class="panel-left">
+      <!-- Background Slider with Crossfade Effect -->
+      <div class="background-slider">
+        <div class="slide active" style="background-image: url('guajira_desert_light.png');" aria-hidden="true"></div>
+        <div class="slide" style="background-image: url('guajira_distribution.png');" aria-hidden="true"></div>
+        <div class="slide" style="background-image: url('guajira_technology.png');" aria-hidden="true"></div>
+      </div>
+      <div class="left-content">
+        
+        <!-- Brand Header -->
+        <div class="left-header">
+          <div class="left-logo">
+            <!-- Custom Clean SVG Pin Icon -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          </div>
+          <span class="left-brand-name">FLUX</span>
+          <span class="left-brand-company" style="font-size: 10px; color: rgba(255,255,255,0.7); font-weight: 600; margin-left: 8px; border-left: 1px solid rgba(255,255,255,0.3); padding-left: 8px; text-transform: uppercase; letter-spacing: 0.5px;">P&G S.A.S.</span>
+        </div>
+
+        <!-- Identity and Metrics at the bottom -->
+        <div class="left-footer">
+          <span class="badge-territorio">Geolocalización Activa</span>
+          <h2 class="left-headline">Trazabilidad de entregas en el territorio.</h2>
+          <p class="left-description">
+            FLUX es el ecosistema de georreferenciación y control optimizado para La Guajira. Trazabilidad exacta desde Uribia hasta Palomino, y desde Riohacha a Matitas, con sincronización automática offline-first.
+          </p>
+          
+          <!-- Quick stats representing distribution activity -->
+          <div class="left-metrics">
+            <div class="metric-item">
+              <div class="metric-value">98.4%</div>
+              <div class="metric-label">Repartos Efectivos</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-value">12.8K</div>
+              <div class="metric-label">Facturas Mensuales</div>
+            </div>
+            <div class="metric-item">
+              <div class="metric-value">&lt; 200m</div>
+              <div class="metric-label">Umbral Geofencing</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- RIGHT PANEL: Login Form -->
+    <main class="panel-right">
+      <div class="right-content">
+        
+        <!-- Header -->
+        <header>
+          <h1 class="login-title">Acceso al Sistema</h1>
+          <p class="login-subtitle">Introduce tus credenciales para administrar la consola de geofencing y sincronización de Riohacha.</p>
+        </header>
+
+        <!-- Form -->
+        <form id="loginForm" novalidate>
+          
+          <!-- Operator ID / Username Group -->
+          <div class="form-group">
+            <label for="username" class="input-label">Código de Operador</label>
+            <div class="input-container">
+              <div class="input-icon">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                  <circle cx="12" cy="7" r="4" />
+                </svg>
+              </div>
+              <input type="text" id="username" class="input-field" placeholder="Ej: admin" required autocomplete="username">
+            </div>
+          </div>
+
+          <!-- Password / Security Code Group -->
+          <div class="form-group">
+            <label for="password" class="input-label">Código de Seguridad</label>
+            <div class="input-container">
+              <div class="input-icon">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+                </svg>
+              </div>
+              <input type="password" id="password" class="input-field" placeholder="••••••••" required autocomplete="current-password">
+              <button type="button" class="password-toggle" id="togglePassword" aria-label="Mostrar código de seguridad">
+                <svg id="eyeIcon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Options -->
+          <div class="form-options">
+            <label class="remember-me">
+              <input type="checkbox" id="rememberMe">
+              <span class="custom-checkbox">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </span>
+              Mantener sesión iniciada
+            </label>
+            <a href="#" class="forgot-password" id="forgotPassword">¿Ayuda técnica?</a>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="submit-btn" id="submitBtn">
+            <span id="submitText">Iniciar Sesión en el Sistema</span>
+            <span class="btn-loader" id="btnLoader"></span>
+            <!-- Arrow Right Icon -->
+            <svg id="arrowIcon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="12 5 19 12 12 19" />
+            </svg>
+          </button>
+
+        </form>
+
+      </div>
+
+      <!-- Right Panel Footer -->
+      <footer class="right-footer">
+        <div class="right-footer-left">
+          Estación de Control Local &bull; Riohacha
+          <div style="font-size: 9.5px; color: var(--text-muted); margin-top: 4px; font-weight: 500;">
+            &copy; 2026 FLUX • P&G S.A.S. Todos los derechos reservados, RDFelix.
+          </div>
+        </div>
+        
+        <!-- Connection Status Indicator -->
+        <div class="connection-status online" id="connectionStatus" aria-live="polite">
+          <span class="badge-dot"></span>
+          <span id="connectionText">Online</span>
+        </div>
+      </footer>
+    </main>
+
+  </div>
+
+  <!-- Toast Notification System -->
+  <div class="toast-container" id="toastContainer" aria-live="assertive"></div>
+
+  <script src="login.js"></script>
+</body>
+</html>

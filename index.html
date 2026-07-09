@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Presentación corporativa de FLUX - Ecosistema de distribución y geofencing de P&G S.A.S. en La Guajira.">
+  <title>FLUX - Presentación Corporativa</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="corp-header">
+    <div class="brand-area">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+          <circle cx="12" cy="10" r="3" />
+        </svg>
+      </div>
+      <span class="brand-title">FLUX</span>
+      <span class="brand-subtitle">P&G S.A.S. • Propuesta de Valor</span>
+    </div>
+    
+    <div class="action-area">
+      <a href="login.html">
+        <span>Ir al Acceso</span>
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <line x1="5" y1="12" x2="19" y2="12" />
+          <polyline points="12 5 19 12 12 19" />
+        </svg>
+      </a>
+    </div>
+  </header>
+
+  <!-- SLIDES DECK WRAPPER -->
+  <main class="slides-wrapper">
+    <div class="slide-deck" id="slideDeck">
+      
+      <!-- SLIDE 1: PORTADA -->
+      <section class="slide-card active" data-index="0" aria-label="Diapositiva 1 de 6: Introducción">
+        <div class="slide-info">
+          <span class="slide-tag">Lanzamiento 2026</span>
+          <h2 class="slide-title">Ecosistema <span>FLUX</span></h2>
+          <p class="slide-text">
+            Solución tecnológica integrada de tipo Offline-First diseñada específicamente para la gestión, entrega y auditoría de facturas de servicios públicos en zonas con conectividad limitada.
+          </p>
+          <ul class="slide-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Operación Offline-First:</strong> Trabajo 100% autónomo en campo sin señal.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Auditoría Central:</strong> Consola web para control de carga y mapas.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Identidad Local:</strong> Geolocalizaciones adaptadas a la geografía de La Guajira.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="slide-visual">
+          <div class="split-mockups">
+
+            <!-- Mobile App Login Mockup -->
+            <div class="smartphone-mockup">
+              <div class="phone-screen">
+                <div class="phone-status-bar">
+                  <span>09:41</span>
+                  <span style="color: #f97316;">⊕ GPS</span>
+                </div>
+                <div class="phone-body-content">
+                  <div class="phone-logo">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </div>
+                  <span class="phone-brand">P&G Móvil</span>
+                  <div class="phone-form">
+                    <div class="phone-input" style="border-color: #0284c7;"></div>
+                    <div class="phone-input"></div>
+                    <div class="phone-button">Iniciar Jornada</div>
+                  </div>
+                  <p style="font-size: 7px; color: #94a3b8; margin-top: 8px; font-weight: 600;">● MODO OFFLINE ACTIVO</p>
+                </div>
+                <div class="phone-home-indicator"></div>
+              </div>
+            </div>
+
+            <!-- Web Console Login Browser Mockup -->
+            <div class="browser-mockup">
+              <div class="browser-header-bar">
+                <div class="browser-dot" style="background-color: #fca5a5;"></div>
+                <div class="browser-dot" style="background-color: #fde68a;"></div>
+                <div class="browser-dot" style="background-color: #86efac;"></div>
+                <div class="browser-url">reparto.pg.co / acceso</div>
+              </div>
+              <div class="browser-body">
+                <!-- Left desert panel stripe -->
+                <div style="width: 70px; background-image: url('guajira_desert_light.png'); background-size: cover; background-position: center; position: relative; overflow: hidden;">
+                  <div style="position: absolute; inset: 0; background: linear-gradient(135deg, rgba(15,23,42,0.65) 0%, rgba(15,23,42,0.45) 100%);"></div>
+                  <div style="position: absolute; bottom: 6px; left: 4px; right: 4px;">
+                    <div style="width: 30px; height: 3px; background: #ffffff; border-radius: 1px; margin-bottom: 3px; opacity: 0.8;"></div>
+                    <div style="width: 20px; height: 2px; background: #ffffff; border-radius: 1px; opacity: 0.5;"></div>
+                  </div>
+                </div>
+                <!-- Right form panel -->
+                <div style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px; gap: 5px;">
+                  <div style="width: 16px; height: 16px; background: var(--btn-gradient); border-radius: 3px;"></div>
+                  <div style="width: 55px; height: 5px; background-color: #cbd5e1; border-radius: 2px;"></div>
+                  <div style="width: 100%; height: 10px; background-color: #f1f5f9; border-radius: 3px; border: 1px solid #e2e8f0;"></div>
+                  <div style="width: 100%; height: 10px; background-color: #f1f5f9; border-radius: 3px; border: 1px solid #e2e8f0;"></div>
+                  <div style="width: 100%; height: 12px; background: var(--btn-gradient); border-radius: 3px; margin-top: 2px;"></div>
+                  <div style="width: 70px; height: 2px; background-color: #e2e8f0; border-radius: 1px; margin-top: 4px;"></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: EL PROBLEMA -->
+      <section class="slide-card" data-index="1" aria-label="Diapositiva 2 de 10: Los Desafíos">
+        <div class="slide-info">
+          <span class="slide-tag">El Problema</span>
+          <h2 class="slide-title">Retos Clave de la <span>Operación</span></h2>
+          <p class="slide-text">
+            Los verdaderos retos de la operación residen en preservar la integridad del gran volumen de información recopilada en campo, operar con baja o nula cobertura, y garantizar la rapidez del flujo de trabajo y el rendimiento de la aplicación móvil en dispositivos de gama baja.
+          </p>
+          <ul class="slide-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Integridad de Datos:</strong> Almacenamiento seguro de miles de facturas y evidencias locales sin riesgo de pérdida.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Conectividad y Velocidad:</strong> Transición fluida entre zonas sin señal sin interrumpir el ritmo de trabajo del brigadista.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Rendimiento Extremo:</strong> Optimización de recursos de la aplicación para responder ágilmente incluso en celulares de gama baja.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="slide-visual">
+          <div class="challenge-graphic">
+            <div class="challenge-icon-box">
+              <svg viewBox="0 0 24 24">
+                <path d="M1 23h22L12 2 1 23z" />
+                <path d="M12 9v4" />
+                <path d="M12 17h.01" />
+              </svg>
+            </div>
+            <h3 class="challenge-title">Integridad &amp; Hardware</h3>
+            <p class="challenge-desc">El software debe resguardar cada dato localmente y operar a máxima velocidad con hardware limitado.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: ARQUITECTURA DUAL -->
+      <section class="slide-card" data-index="2" aria-label="Diapositiva 3 de 6: Componentes del Sistema">
+        <div class="slide-info">
+          <span class="slide-tag green">Estructura Dual</span>
+          <h2 class="slide-title">Arquitectura de <span>FLUX</span></h2>
+          <p class="slide-text">
+            El sistema se compone de dos herramientas diseñadas a medida para responder de forma táctica en calle y estratégica en base operativa.
+          </p>
+          <ul class="slide-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>App Móvil (Android):</strong> Herramienta táctica offline, escaneo rápido de QR y georreferenciación en segundo plano.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Consola Web (Admin):</strong> Gestión estratégica, control de geofencing, anomalías y monitoreo de sincronizaciones.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="slide-visual">
+          <div class="split-mockups">
+            <!-- Smartphone Mockup for Mobile App -->
+            <div class="smartphone-mockup">
+              <div class="phone-screen">
+                <div class="phone-status-bar">
+                  <span>09:41</span>
+                  <span style="color: var(--accent-green);">● Offline</span>
+                </div>
+                <div class="phone-body-content">
+                  <div class="phone-logo">
+                    <svg viewBox="0 0 24 24">
+                      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                      <circle cx="12" cy="10" r="3" />
+                    </svg>
+                  </div>
+                  <span class="phone-brand">FLUX</span>
+                  <div class="phone-form">
+                    <div class="phone-input"></div>
+                    <div class="phone-input"></div>
+                    <div class="phone-button">Iniciar</div>
+                  </div>
+                </div>
+                <div class="phone-home-indicator"></div>
+              </div>
+            </div>
+            
+            <!-- Browser Mockup for Web Console -->
+            <div class="browser-mockup">
+              <div class="browser-header-bar">
+                <div class="browser-dot"></div>
+                <div class="browser-dot"></div>
+                <div class="browser-dot"></div>
+                <div class="browser-url">reparto.pg.com/login</div>
+              </div>
+              <div class="browser-body">
+                <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:12px; gap:6px;">
+                  <div style="width:20px; height:20px; background:var(--btn-gradient); border-radius:4px; display:flex; align-items:center; justify-content:center;">
+                    <svg viewBox="0 0 24 24" style="width:12px; height:12px; stroke:#fff; fill:none; stroke-width:2;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" /></svg>
+                  </div>
+                  <div style="width:60px; height:6px; background-color:#cbd5e1; border-radius:2px;"></div>
+                  <div style="width:100%; height:12px; background-color:#f1f5f9; border-radius:3px;"></div>
+                  <div style="width:100%; height:12px; background-color:#f1f5f9; border-radius:3px;"></div>
+                  <div style="width:100%; height:14px; background:var(--btn-gradient); border-radius:3px;"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: OPERACIÓN EN 3 CLICS -->
+      <section class="slide-card" data-index="3" aria-label="Diapositiva 4 de 6: Flujo de Trabajo">
+        <div class="slide-info">
+          <span class="slide-tag">Táctica en Campo</span>
+          <h2 class="slide-title">Operación de <span>3 Clics</span></h2>
+          <p class="slide-text">
+            Flujo ágil que minimiza la interacción del usuario para que el repartidor realice su entrega en segundos sin entorpecer su trayecto.
+          </p>
+          <ul class="slide-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>1. Escaneo QR:</strong> Lector rápido integrado que extrae únicamente el código NIC (máx. 8 caracteres).</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>2. Cámara Automática:</strong> Al detectar el código del QR, la cámara se activa de forma instantánea.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>3. GPS Silencioso:</strong> Coordenadas reales capturadas en segundo plano al tomar la fotografía.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="slide-visual">
+          <!-- Smartphone camera scan mockup -->
+          <div class="smartphone-mockup camera-mode">
+            <div class="phone-screen">
+              <div class="phone-status-bar">
+                <span>10:14</span>
+                <span style="color: var(--accent-blue);">75%</span>
+              </div>
+              <div class="camera-viewfinder">
+                <div class="scan-target"></div>
+                <div class="scan-line"></div>
+                <div class="bill-mockup">
+                  <div class="bill-nic">NIC: 84729103</div>
+                  <div style="width: 100%; height: 2px; background-color:#cbd5e1; margin: 4px 0;"></div>
+                  <div style="width: 100%; height: 2px; background-color:#cbd5e1; margin-bottom: 8px;"></div>
+                  <div class="bill-qr"></div>
+                </div>
+              </div>
+              <div class="camera-footer">
+                <div class="camera-btn"></div>
+                <span class="camera-status">Captura Silenciosa</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: GEOFENCING HAVERSINE -->
+      <section class="slide-card" data-index="4" aria-label="Diapositiva 5 de 6: Auditoría Geográfica">
+        <div class="slide-info">
+          <span class="slide-tag green">Tecnología de Auditoría</span>
+          <h2 class="slide-title">Algoritmo de <span>Geofencing</span></h2>
+          <p class="slide-text">
+            Auditoría automática de calidad. El servidor web analiza las entregas en el corredor vial y urbano (desde Uribia hasta Palomino, y de Riohacha a Matitas), validando la cercanía física real.
+          </p>
+          <ul class="slide-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Cálculo Haversine:</strong> Mide distancias en una esfera tridimensional para precisión cartográfica.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Margen de Alerta (200m):</strong> Si el desvío es mayor al umbral, el sistema alerta una anomalía en el mapa.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Detección de Fraude:</strong> Asegura que las facturas sean entregadas físicamente en el predio correspondiente.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="slide-visual" style="padding: 0; overflow: hidden; border-radius: 18px;">
+          <div class="dashboard-preview-card">
+            <img
+              src="pg_reparto_web_dashboard.png"
+              alt="Consola Web de Auditoría de Geofencing FLUX"
+              class="slide-dashboard-img"
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: BENEFICIOS / CIERRE -->
+      <section class="slide-card" data-index="5" aria-label="Diapositiva 6 de 6: Beneficios e Impacto">
+        <div class="slide-info">
+          <span class="slide-tag">Políticas del Sistema</span>
+          <h2 class="slide-title">Eficiencia &amp; <span>Delete-on-ACK</span></h2>
+          <p class="slide-text">
+            FLUX cuida los recursos físicos del dispositivo del operador para que la herramienta pueda trabajar jornadas completas.
+          </p>
+          <ul class="slide-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Delete-on-ACK:</strong> Confirmada la sincronización (ACK), las imágenes se borran localmente liberando almacenamiento.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Eficiencia de Batería:</strong> El GPS se activa máximo 3s por captura, ahorrando hasta un 88% de energía de geolocalización.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Caché de Mapas Offline:</strong> Opción de descarga cartográfica para la gestión de rezagos sin cobertura.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="slide-visual">
+          <div class="benefits-grid">
+            <div class="benefit-grid-item">
+              <div class="benefit-grid-num">&lt;200KB</div>
+              <div class="benefit-grid-label">Peso Imagen</div>
+              <div class="benefit-grid-desc">JPEG 75% 1024x768px</div>
+            </div>
+            <div class="benefit-grid-item">
+              <div class="benefit-grid-num blue">&lt;12%</div>
+              <div class="benefit-grid-label">Batería/Hora</div>
+              <div class="benefit-grid-desc">En uso continuo</div>
+            </div>
+            <div class="benefit-grid-item">
+              <div class="benefit-grid-num blue">100%</div>
+              <div class="benefit-grid-label">Modo Local</div>
+              <div class="benefit-grid-desc">SQLite en dispositivo</div>
+            </div>
+            <div class="benefit-grid-item">
+              <div class="benefit-grid-num">ACK</div>
+              <div class="benefit-grid-label">Purga Activa</div>
+              <div class="benefit-grid-desc">Delete-on-ACK automático</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: PROTOTIPO DEL DASHBOARD -->
+      <section class="slide-card" data-index="6" aria-label="Diapositiva 7 de 7: Prototipo del Dashboard">
+        <div class="slide-info">
+          <span class="slide-tag green">Prototipo Visual</span>
+          <h2 class="slide-title">Vista de la <span>Consola Web</span></h2>
+          <p class="slide-text">
+            Mockup de alta fidelidad de la consola administrativa. Visualiza en tiempo real el estado de las entregas geolocalizadas, anomalías de geofencing y métricas operacionales del territorio.
+          </p>
+          <ul class="slide-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Mapa Interactivo:</strong> Marcadores de entrega y alertas geográficas distribuidos de Uribia a Palomino, y de Riohacha a Matitas.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Métricas en Tiempo Real:</strong> Repartos totales, tasa de efectividad y anomalías detectadas.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Sidebar de Navegación:</strong> Acceso rápido a lotes de trabajo, Excel de carga y configuración de rutas.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="slide-visual" style="padding: 0; overflow: hidden; border-radius: 18px;">
+          <div class="dashboard-preview-card">
+            <img
+              src="pg_reparto_web_dashboard.png"
+              alt="Prototipo del Dashboard Administrativo FLUX"
+              class="slide-dashboard-img"
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: DIAGRAMA DE SECUENCIA -->
+      <section class="slide-card diagram-slide" data-index="7" aria-label="Diapositiva 8 de 9: Diagrama de Secuencia">
+        <div class="slide-info">
+          <span class="slide-tag">Arquitectura de Flujo</span>
+          <h2 class="slide-title">Diagrama de <span>Secuencia</span></h2>
+          <p class="slide-text">
+            Flujo completo de operación del ecosistema, desde la preparación de rutas por el supervisor hasta la auditoría geográfica final. Cinco fases claramente delimitadas.
+          </p>
+          <ul class="slide-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Fase 1 — Preparación:</strong> Carga masiva de rutas vía CSV desde la consola web.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Fase 3 — Offline:</strong> Escaneo QR, captura GPS silenciosa y almacenamiento local <code>PENDING</code>.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Fase 4 — Sync:</strong> Al recuperar señal, sube foto .webp a R2 y registra ACK. Purga automática.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="slide-visual diagram-visual">
+          <img
+            src="Untitled diagram-2026-07-07-144631.png"
+            alt="Diagrama de Secuencia del Sistema FLUX"
+            class="diagram-img"
+          >
+        </div>
+      </section>
+
+      <!-- SLIDE 9: DIAGRAMA ENTIDAD-RELACIÓN -->
+      <section class="slide-card diagram-slide" data-index="8" aria-label="Diapositiva 9 de 9: Diagrama Entidad-Relación">
+        <div class="slide-info">
+          <span class="slide-tag green">Modelo de Datos</span>
+          <h2 class="slide-title">Diagrama <span>Entidad-Relación</span></h2>
+          <p class="slide-text">
+            Esquema de la base de datos dual del sistema: nube (Supabase) y local (SQLite en el dispositivo). Cinco entidades interconectadas.
+          </p>
+          <ul class="slide-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>PERFIL:</strong> Gestiona roles <code>repartidor</code> / <code>supervisor</code> vinculados a <code>auth.uid()</code>.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>ENTREGA_PENDIENTE:</strong> Tabla local SQLite con estado <code>PENDING → SYNCING → SYNCED</code>.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>FOTO_EVIDENCIA:</strong> Almacena URL pública de Cloudflare R2 post-sincronización.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="slide-visual diagram-visual">
+          <img
+            src="Untitled diagram-2026-07-07-144719.png"
+            alt="Diagrama Entidad-Relación del Modelo de Datos FLUX"
+            class="diagram-img"
+          >
+        </div>
+      </section>
+
+      <!-- SLIDE 10: CONCLUSIÓN Y CRÉDITOS -->
+      <section class="slide-card" data-index="9" aria-label="Diapositiva 10 de 10: Conclusión y Créditos">
+        <div class="slide-info">
+          <span class="slide-tag">Resumen Final</span>
+          <h2 class="slide-title">Conclusión del <span>Ecosistema</span></h2>
+          <p class="slide-text">
+            FLUX unifica la eficiencia del trabajo móvil offline con el control estratégico de la auditoría geográfica en La Guajira, logrando integridad total de la información y agilidad operativa.
+          </p>
+          <ul class="slide-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Resiliencia:</strong> Mitigación total del impacto de la falta de red móvil.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Integridad:</strong> Garantía de no duplicidad y almacenamiento seguro local.</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              <span><strong>Rendimiento:</strong> Funcionamiento garantizado en dispositivos limitados.</span>
+            </li>
+          </ul>
+        </div>
+        <div class="slide-visual">
+          <div class="credits-box">
+            <span class="credits-badge">Equipo de Proyecto</span>
+            <div class="credit-item">
+              <span class="credit-role">Desarrollador</span>
+              <span class="credit-name">José Molina</span>
+            </div>
+            <div class="credit-item">
+              <span class="credit-role">Analista de Sistemas</span>
+              <span class="credit-name">Félix Ruiz</span>
+            </div>
+            <div style="border-top: 1px solid var(--border-light); margin-top: 16px; padding-top: 12px; font-size: 10px; color: var(--text-light); text-align: center; font-weight: 500;">
+              FLUX • P&amp;G S.A.S. • RDFelix © 2026
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER CONTROLS -->
+  <footer class="corp-footer">
+    
+    <!-- Top Progress Bar -->
+    <div class="progress-container">
+      <div class="progress-bar" id="progressBar"></div>
+    </div>
+    
+    <!-- Left Indicator -->
+    <div class="slide-counter" id="slideCounter">
+      01 <span>/ 10</span>
+    </div>
+
+    <!-- Center Pagination Dots -->
+    <div class="dots-container" id="dotsContainer">
+      <div class="dot active" data-slide="0" role="button" aria-label="Ver Diapositiva 1"></div>
+      <div class="dot" data-slide="1" role="button" aria-label="Ver Diapositiva 2"></div>
+      <div class="dot" data-slide="2" role="button" aria-label="Ver Diapositiva 3"></div>
+      <div class="dot" data-slide="3" role="button" aria-label="Ver Diapositiva 4"></div>
+      <div class="dot" data-slide="4" role="button" aria-label="Ver Diapositiva 5"></div>
+      <div class="dot" data-slide="5" role="button" aria-label="Ver Diapositiva 6"></div>
+      <div class="dot" data-slide="6" role="button" aria-label="Ver Diapositiva 7"></div>
+      <div class="dot" data-slide="7" role="button" aria-label="Ver Diapositiva 8"></div>
+      <div class="dot" data-slide="8" role="button" aria-label="Ver Diapositiva 9"></div>
+      <div class="dot" data-slide="9" role="button" aria-label="Ver Diapositiva 10"></div>
+    </div>
+
+    <!-- Navigation Buttons -->
+    <div class="nav-buttons">
+      <button class="nav-btn" id="prevBtn" disabled aria-label="Diapositiva anterior">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <line x1="19" y1="12" x2="5" y2="12" />
+          <polyline points="12 19 5 12 12 5" />
+        </svg>
+      </button>
+      <button class="nav-btn" id="nextBtn" aria-label="Diapositiva siguiente">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <line x1="5" y1="12" x2="19" y2="12" />
+          <polyline points="12 5 19 12 12 19" />
+        </svg>
+      </button>
+    </div>
+
+  </footer>
+
+  <script src="index.js"></script>
+</body>
+</html>

@@ -1,0 +1,1620 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  /* Colors - Light Theme based on corporate design */
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8fafc;
+  --bg-tertiary: #f1f5f9;
+  
+  /* Text Colors */
+  --text-main: #0f172a;
+  --text-sub: #475569;
+  --text-muted: #64748b;
+  --text-light: #94a3b8;
+  
+  /* Accent Colors (Blue and Green) */
+  --accent-blue: #0284c7;
+  --accent-blue-hover: #0369a1;
+  --accent-blue-glow: rgba(2, 132, 199, 0.1);
+  --accent-green: #16a34a;
+  --accent-green-hover: #15803d;
+  --btn-gradient: linear-gradient(135deg, var(--accent-blue) 0%, var(--accent-green) 100%);
+  
+  /* Borders */
+  --border-light: #e2e8f0;
+  
+  /* Font Family */
+  --font-main: 'Outfit', sans-serif;
+  
+  /* Transitions */
+  --transition-normal: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: 0.2s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--bg-secondary);
+  color: var(--text-main);
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 1. CORPORATE HEADER */
+.corp-header {
+  height: 72px;
+  background-color: var(--bg-primary);
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+  z-index: 100;
+  flex-shrink: 0;
+}
+
+.brand-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  background: var(--btn-gradient);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(2, 132, 199, 0.2);
+}
+
+.brand-logo svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2;
+}
+
+.brand-title {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  color: var(--text-main);
+}
+
+.brand-subtitle {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-weight: 500;
+  border-left: 1px solid var(--border-light);
+  padding-left: 12px;
+  margin-left: 4px;
+}
+
+.action-area a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: 10px;
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.action-area a:hover {
+  background-color: var(--bg-primary);
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  transform: translateY(-1px);
+}
+
+.action-area a svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+
+
+/* 2. SLIDES CONTAINER */
+.slides-wrapper {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.slide-deck {
+  width: 100%;
+  max-width: 1100px;
+  height: 100%;
+  max-height: 620px;
+  position: relative;
+}
+
+/* Individual Slide Card */
+.slide-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: 24px;
+  padding: 56px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 48px;
+  opacity: 0;
+  transform: scale(0.96) translateY(24px);
+  pointer-events: none;
+  transition: 
+    opacity var(--transition-normal), 
+    transform var(--transition-normal);
+  z-index: 1;
+}
+
+/* Active Slide state */
+.slide-card.active {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+  pointer-events: auto;
+  z-index: 10;
+}
+
+/* Slide that has been passed (slides out upwards) */
+.slide-card.prev {
+  opacity: 0;
+  transform: scale(0.96) translateY(-24px);
+  pointer-events: none;
+}
+
+
+/* 3. SLIDE CONTENT ELEMENTS */
+.slide-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.slide-tag {
+  display: inline-block;
+  align-self: flex-start;
+  color: var(--accent-blue);
+  background-color: var(--accent-blue-glow);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 30px;
+  margin-bottom: 20px;
+}
+
+.slide-tag.green {
+  color: var(--accent-green);
+  background-color: rgba(22, 163, 74, 0.08);
+}
+
+.slide-title {
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--text-main);
+  margin-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+
+.slide-title span {
+  background: var(--btn-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.slide-text {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--text-sub);
+  margin-bottom: 28px;
+}
+
+/* Bullet list */
+.slide-list {
+  list-style: none;
+}
+
+.slide-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 14.5px;
+  color: var(--text-sub);
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.slide-list li svg {
+  width: 20px;
+  height: 20px;
+  color: var(--accent-green);
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.slide-list li strong {
+  color: var(--text-main);
+}
+
+/* Visual elements panel (Right side) */
+.slide-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background-color: var(--bg-secondary);
+  border-radius: 18px;
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+  padding: 24px;
+}
+
+/* Slide 1 custom graphic layout: split cover mockup */
+.cover-graphic {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.03) 0%, rgba(22, 163, 74, 0.03) 100%);
+  padding: 32px;
+  border-radius: 14px;
+  border: 1px dashed var(--border-light);
+}
+
+.cover-badge {
+  background: var(--btn-gradient);
+  color: #ffffff;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 14px;
+  align-self: flex-start;
+  box-shadow: 0 4px 10px rgba(2, 132, 199, 0.2);
+}
+
+.cover-stat {
+  font-size: 40px;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -1px;
+}
+
+.cover-stat span {
+  color: var(--accent-green);
+}
+
+/* Slide 2 Custom challenge graphic */
+.challenge-graphic {
+  text-align: center;
+  max-width: 320px;
+}
+
+.challenge-icon-box {
+  width: 80px;
+  height: 80px;
+  background-color: rgba(239, 68, 68, 0.08);
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ef4444;
+  margin: 0 auto 20px;
+}
+
+.challenge-icon-box svg {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+
+.challenge-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.challenge-desc {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Slide 3 side-by-side comparative cards */
+.compare-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+.compare-card {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  padding: 18px;
+  border-radius: 12px;
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  transition: transform var(--transition-fast);
+}
+
+.compare-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+}
+
+.compare-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.compare-icon.blue {
+  background-color: var(--accent-blue-glow);
+  color: var(--accent-blue);
+}
+
+.compare-icon.green {
+  background-color: rgba(22, 163, 74, 0.08);
+  color: var(--accent-green);
+}
+
+.compare-icon svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+
+.compare-info h4 {
+  font-size: 14.5px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.compare-info p {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* Slide 4 workflow diagram */
+.workflow-diagram {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 320px;
+}
+
+.flow-step {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-left: 4px solid var(--accent-blue);
+  padding: 14px 18px;
+  border-radius: 0 10px 10px 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.flow-step.green {
+  border-left-color: var(--accent-green);
+}
+
+.flow-num {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-light);
+}
+
+.flow-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+/* Slide 5 math formula visualizer */
+.formula-box {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: 14px;
+  padding: 24px;
+  text-align: center;
+  width: 100%;
+}
+
+.formula-math {
+  font-size: 16px;
+  font-family: monospace;
+  font-weight: 600;
+  background-color: var(--bg-secondary);
+  padding: 12px;
+  border-radius: 8px;
+  margin: 14px 0;
+  color: var(--accent-blue);
+}
+
+.formula-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.formula-desc {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+/* Slide 6 benefits grid */
+.benefits-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  width: 100%;
+}
+
+.benefit-grid-item {
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+}
+
+.benefit-grid-num {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--accent-green);
+  margin-bottom: 4px;
+}
+
+.benefit-grid-num.blue {
+  color: var(--accent-blue);
+}
+
+.benefit-grid-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-main);
+  margin-bottom: 2px;
+}
+
+.benefit-grid-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+
+/* 4. CORPORATE FOOTER & NAVIGATION */
+.corp-footer {
+  height: 64px;
+  background-color: var(--bg-primary);
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+  z-index: 100;
+  flex-shrink: 0;
+  position: relative;
+}
+
+/* Top dynamic progress line */
+.progress-container {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: var(--border-light);
+}
+
+.progress-bar {
+  height: 100%;
+  width: 16.66%; /* Updated dynamically by JS */
+  background: var(--btn-gradient);
+  transition: width 0.3s ease;
+}
+
+.slide-counter {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-sub);
+}
+
+.slide-counter span {
+  color: var(--text-light);
+  font-weight: 500;
+}
+
+/* Pagination indicator dots */
+.dots-container {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--border-light);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.dot.active {
+  background-color: var(--accent-blue);
+  width: 20px;
+  border-radius: 4px;
+}
+
+/* Navigation buttons (Prev/Next) */
+.nav-buttons {
+  display: flex;
+  gap: 12px;
+}
+
+.nav-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border-light);
+  background-color: var(--bg-primary);
+  color: var(--text-sub);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.nav-btn:hover:not(:disabled) {
+  border-color: var(--accent-blue);
+  color: var(--accent-blue);
+  background-color: var(--bg-secondary);
+}
+
+.nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.nav-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+}
+
+
+
+/* 4.5 SYSTEM VISUAL MOCKUPS */
+.split-mockups {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+/* Smartphone Mockup CSS Frame */
+.smartphone-mockup {
+  width: 130px;
+  height: 250px;
+  border: 7px solid #1e293b;
+  border-radius: 20px;
+  background-color: #0f172a;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.smartphone-mockup .phone-screen {
+  flex: 1;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  font-family: var(--font-main);
+  padding: 8px;
+}
+
+.phone-status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 7px;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 12px;
+  padding: 0 2px;
+}
+
+.phone-body-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.phone-logo {
+  width: 24px;
+  height: 24px;
+  background: var(--btn-gradient);
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 6px;
+  box-shadow: 0 3px 6px rgba(2, 132, 199, 0.15);
+}
+
+.phone-logo svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #ffffff;
+  stroke-width: 2.5;
+}
+
+.phone-brand {
+  font-size: 10px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 10px;
+}
+
+.phone-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.phone-input {
+  width: 100%;
+  height: 18px;
+  background-color: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+}
+
+.phone-button {
+  width: 100%;
+  height: 20px;
+  background: linear-gradient(135deg, #16a34a 0%, #10b981 100%);
+  color: #ffffff;
+  font-size: 8px;
+  font-weight: 700;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 4px;
+  box-shadow: 0 2px 4px rgba(22, 163, 74, 0.2);
+}
+
+.phone-home-indicator {
+  width: 40px;
+  height: 3px;
+  background-color: #e2e8f0;
+  border-radius: 10px;
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Browser Mockup CSS Frame */
+.browser-mockup {
+  width: 210px;
+  height: 180px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background-color: #ffffff;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.browser-header-bar {
+  height: 20px;
+  background-color: #f1f5f9;
+  border-bottom: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.browser-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: #cbd5e1;
+}
+
+.browser-url {
+  flex: 1;
+  background-color: #ffffff;
+  height: 10px;
+  margin-left: 8px;
+  border-radius: 3px;
+  font-size: 6px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  padding-left: 4px;
+  color: #94a3b8;
+  max-width: 120px;
+}
+
+.browser-body {
+  flex: 1;
+  display: flex;
+  background-color: #ffffff;
+  overflow: hidden;
+}
+
+.browser-sidebar {
+  width: 40px;
+  background-color: #f8fafc;
+  border-right: 1px solid #e2e8f0;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.side-logo {
+  height: 8px;
+  background-color: #e2e8f0;
+  border-radius: 2px;
+  margin-bottom: 4px;
+}
+
+.side-item {
+  height: 5px;
+  background-color: #f1f5f9;
+  border-radius: 2px;
+}
+
+.browser-content-view {
+  flex: 1;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mini-grid {
+  display: flex;
+  gap: 4px;
+}
+
+.mini-card {
+  flex: 1;
+  height: 30px;
+  background-color: #f8fafc;
+  border: 1px solid #f1f5f9;
+  border-radius: 4px;
+}
+
+.mini-chart {
+  flex: 1;
+  background: linear-gradient(0deg, #f0fdf4 0%, #ffffff 100%);
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 4px;
+}
+
+.mini-chart::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  width: 30px;
+  height: 5px;
+  background-color: #e2e8f0;
+  border-radius: 2px;
+}
+
+/* Smartphone Mockup camera scanner view */
+.smartphone-mockup.camera-mode {
+  width: 170px;
+  height: 290px;
+  border-width: 8px;
+}
+
+.camera-viewfinder {
+  flex: 1;
+  background-color: #1e293b;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scan-target {
+  width: 90px;
+  height: 90px;
+  border: 2px dashed #10b981;
+  position: absolute;
+  z-index: 10;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(16, 185, 129, 0.4);
+}
+
+.scan-line {
+  position: absolute;
+  width: 80px;
+  height: 2px;
+  background-color: #10b981;
+  box-shadow: 0 0 8px #10b981;
+  z-index: 11;
+  animation: scanMove 2s infinite ease-in-out;
+}
+
+@keyframes scanMove {
+  0%, 100% { top: 50px; }
+  50% { top: 130px; }
+}
+
+.bill-mockup {
+  width: 70px;
+  height: 100px;
+  background-color: #ffffff;
+  border-radius: 4px;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transform: rotate(-3deg);
+  opacity: 0.85;
+}
+
+.bill-nic {
+  font-size: 5px;
+  font-weight: 700;
+  color: #1e293b;
+  border-bottom: 1px solid #e2e8f0;
+  padding-bottom: 2px;
+}
+
+.bill-qr {
+  width: 20px;
+  height: 20px;
+  background-color: #0f172a;
+  align-self: center;
+  border: 1px solid #cbd5e1;
+  background-image: radial-gradient(circle, #ffffff 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+.camera-footer {
+  height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding-top: 4px;
+  flex-shrink: 0;
+}
+
+.camera-btn {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #64748b;
+  border-radius: 50%;
+  background-color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.1);
+}
+
+.camera-status {
+  font-size: 7px;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Dashboard Mockup Picture */
+.dashboard-preview-card {
+  width: 100%;
+  height: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+  display: flex;
+}
+
+.slide-dashboard-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.slide-dashboard-img:hover {
+  transform: scale(1.02);
+}
+
+/* 5. RESPONSIVE DESIGN */
+@media (max-width: 1024px) {
+  .slide-card {
+    grid-template-columns: 1fr;
+    padding: 32px;
+    gap: 24px;
+    overflow-y: auto;
+  }
+  
+  .slide-visual {
+    height: 240px;
+  }
+  
+  .corp-header, .corp-footer {
+    padding: 0 20px;
+  }
+  
+  .brand-subtitle {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .slide-title {
+    font-size: 26px;
+    margin-bottom: 12px;
+  }
+  
+  .slide-text {
+    font-size: 13.5px;
+    margin-bottom: 16px;
+  }
+  
+  .slides-wrapper {
+    padding: 16px;
+  }
+  
+  .slide-card {
+    padding: 24px 16px;
+  }
+  
+  .dots-container {
+    display: none; /* Hide dots on mobile to fit navigation */
+  }
+  
+  .action-area span {
+    display: none; /* Hide button text on small screens */
+  }
+}
+
+/* =========================================
+   DIAGRAM SLIDES
+   ========================================= */
+
+.diagram-slide {
+  grid-template-columns: 1fr 1.4fr;
+  align-items: start;
+  overflow: hidden;
+}
+
+.diagram-visual {
+  padding: 0 !important;
+  background: var(--bg-secondary);
+  border-radius: 16px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  max-height: calc(100vh - 180px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  border: 1px solid var(--border-light);
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.diagram-visual::-webkit-scrollbar {
+  width: 6px;
+}
+.diagram-visual::-webkit-scrollbar-track {
+  background: var(--bg-tertiary);
+  border-radius: 3px;
+}
+.diagram-visual::-webkit-scrollbar-thumb {
+  background: var(--accent-blue);
+  border-radius: 3px;
+  opacity: 0.6;
+}
+
+.diagram-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+  object-fit: contain;
+}
+
+/* Slide info code tags */
+.slide-list code {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 11px;
+  background: var(--bg-tertiary);
+  color: var(--accent-blue);
+  padding: 1px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--border-light);
+  font-weight: 600;
+}
+
+/* Dashboard preview card */
+.dashboard-preview-card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0f172a;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.slide-dashboard-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  border-radius: 18px;
+}
+
+/* Split mockups for cover slide */
+.split-mockups {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+}
+
+/* Smartphone mockup */
+.smartphone-mockup {
+  width: 110px;
+  flex-shrink: 0;
+}
+
+.phone-screen {
+  background: #0f172a;
+  border-radius: 20px;
+  padding: 8px 6px 12px;
+  border: 3px solid #1e293b;
+  box-shadow: 0 12px 40px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.phone-status-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 4px;
+  font-size: 7px;
+  color: #94a3b8;
+  font-weight: 600;
+}
+
+.phone-body-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 6px 4px;
+  gap: 5px;
+}
+
+.phone-logo {
+  width: 22px;
+  height: 22px;
+  background: linear-gradient(135deg, #0284c7, #16a34a);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+}
+
+.phone-logo svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2;
+}
+
+.phone-brand {
+  font-size: 8px;
+  font-weight: 700;
+  color: #e2e8f0;
+  letter-spacing: 0.5px;
+}
+
+.phone-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.phone-input {
+  width: 100%;
+  height: 10px;
+  background: #1e293b;
+  border-radius: 4px;
+  border: 1px solid #334155;
+}
+
+.phone-button {
+  width: 100%;
+  height: 12px;
+  background: linear-gradient(90deg, #0284c7, #16a34a);
+  border-radius: 4px;
+  font-size: 6px;
+  color: #fff;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+  letter-spacing: 0.2px;
+}
+
+.phone-home-indicator {
+  width: 40px;
+  height: 3px;
+  background: #334155;
+  border-radius: 2px;
+  margin: 4px auto 0;
+}
+
+/* Browser mockup */
+.browser-mockup {
+  flex: 1;
+  min-width: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+  background: #fff;
+}
+
+.browser-header-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px;
+  background: #f1f5f9;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.browser-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.browser-url {
+  flex: 1;
+  font-size: 7px;
+  color: #64748b;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 3px;
+  padding: 2px 4px;
+  margin-left: 4px;
+  font-family: monospace;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.browser-body {
+  display: flex;
+  height: 100px;
+}
+
+@media (max-width: 768px) {
+  .diagram-slide {
+    grid-template-columns: 1fr;
+  }
+  .diagram-visual {
+    max-height: 50vh;
+  }
+}
+
+
+/* =========================================
+   DIAGRAM LIGHTBOX
+   ========================================= */
+
+/* --- Backdrop overlay --- */
+#diagramLightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(5, 10, 20, 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+#diagramLightbox.lb-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* --- Modal panel (70 × 85 % of viewport) --- */
+.lb-panel {
+  /* JS injects elements directly; we target the inner structure */
+}
+
+#diagramLightbox > .lb-toolbar,
+#diagramLightbox > .lb-canvas,
+#diagramLightbox > .lb-hint {
+  /* children of the lightbox are wrapped inside the modal box below */
+}
+
+/* Re-structure: the lightbox itself IS the backdrop; the "card" is built
+   via a wrapping div injected by JS. We'll replicate that with CSS grid
+   on the direct children of #diagramLightbox */
+
+#diagramLightbox {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  /* The actual box is 70 vw wide, max 90 vh tall, centered via the flexbox parent */
+}
+
+/* We override grid for the backdrop — the card sits centered */
+#diagramLightbox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Invisible click-to-close zone is the backdrop itself;
+   the card must NOT propagate close on inner clicks */
+
+/* The card container — width 70%, height 85vh */
+#diagramLightbox .lb-toolbar,
+#diagramLightbox .lb-canvas,
+#diagramLightbox .lb-hint {
+  width: 70vw;
+  max-width: 1200px;
+  min-width: 320px;
+}
+
+/* --- Top toolbar --- */
+#diagramLightbox .lb-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #0f172a;
+  border-radius: 16px 16px 0 0;
+  padding: 10px 16px;
+  gap: 12px;
+  box-shadow: 0 -1px 0 rgba(255,255,255,0.05) inset;
+  user-select: none;
+}
+
+.lb-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #e2e8f0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+.lb-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.lb-zoom-level {
+  font-family: 'Outfit', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #94a3b8;
+  min-width: 40px;
+  text-align: center;
+}
+
+.lb-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.07);
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, transform 0.1s;
+  flex-shrink: 0;
+}
+
+.lb-btn svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.lb-btn:hover {
+  background: rgba(255,255,255,0.15);
+  color: #f8fafc;
+  transform: scale(1.08);
+}
+
+.lb-btn:active {
+  transform: scale(0.95);
+}
+
+.lb-close-btn:hover {
+  background: rgba(239, 68, 68, 0.25);
+  color: #fca5a5;
+}
+
+/* --- Canvas (image area) --- */
+#diagramLightbox .lb-canvas {
+  height: 75vh;
+  background: #f8fafc;
+  overflow: hidden;
+  position: relative;
+  cursor: default;
+  border-left: 1px solid rgba(255,255,255,0.06);
+  border-right: 1px solid rgba(255,255,255,0.06);
+  /* subtle grid pattern so user knows they can pan */
+  background-image:
+    linear-gradient(rgba(14,165,233,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14,165,233,0.04) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+#diagramLightbox .lb-canvas #lbImage {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: center center;
+  /* No size constraints — image renders at native resolution.
+     JS computes a fitScale so it fills the canvas on open. */
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+  border-radius: 4px;
+  transition: none;
+  will-change: transform;
+  /* Keep pixels sharp when zoomed in */
+  image-rendering: -webkit-optimize-contrast;
+  image-rendering: crisp-edges;
+}
+
+/* --- Hint bar --- */
+#diagramLightbox .lb-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 8px 16px;
+  background: #0f172a;
+  border-radius: 0 0 16px 16px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+  transition: opacity 0.6s ease;
+}
+
+#diagramLightbox .lb-hint span {
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+/* --- Expand trigger button (on slide) --- */
+.lb-expand-trigger {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background: var(--accent-blue);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+  z-index: 10;
+  letter-spacing: 0.2px;
+}
+
+.lb-expand-trigger svg {
+  width: 13px;
+  height: 13px;
+  flex-shrink: 0;
+}
+
+.lb-expand-trigger:hover {
+  background: var(--accent-blue-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(2, 132, 199, 0.45);
+}
+
+.lb-expand-trigger:active {
+  transform: translateY(0);
+}
+
+/* Make diagram-visual position:relative to anchor the button */
+.diagram-visual {
+  position: relative;
+}
+
+/* Fullscreen mode: stretch panel to 100% */
+#diagramLightbox:-webkit-full-screen .lb-toolbar,
+#diagramLightbox:-webkit-full-screen .lb-canvas,
+#diagramLightbox:-webkit-full-screen .lb-hint,
+#diagramLightbox:fullscreen .lb-toolbar,
+#diagramLightbox:fullscreen .lb-canvas,
+#diagramLightbox:fullscreen .lb-hint {
+  width: 100vw;
+  max-width: 100vw;
+  border-radius: 0;
+}
+
+#diagramLightbox:fullscreen .lb-canvas,
+#diagramLightbox:-webkit-full-screen .lb-canvas {
+  height: calc(100vh - 100px);
+}
+
+/* Responsive: on small screens use 95% */
+@media (max-width: 900px) {
+  #diagramLightbox .lb-toolbar,
+  #diagramLightbox .lb-canvas,
+  #diagramLightbox .lb-hint {
+    width: 95vw;
+  }
+  #diagramLightbox .lb-canvas {
+    height: 65vh;
+  }
+  #diagramLightbox .lb-hint span:nth-child(n+4) {
+    display: none;
+  }
+}
+
+/* =========================================
+   CREDITS BOX (SLIDE 10)
+   ========================================= */
+.credits-box {
+  width: 100%;
+  max-width: 400px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: 20px;
+  padding: 32px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0 auto;
+}
+
+.credits-badge {
+  align-self: flex-start;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--accent-blue);
+  background: var(--accent-blue-glow);
+  padding: 6px 12px;
+  border-radius: 99px;
+  letter-spacing: 0.5px;
+}
+
+.credit-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.credit-role {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  font-weight: 600;
+}
+
+.credit-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
